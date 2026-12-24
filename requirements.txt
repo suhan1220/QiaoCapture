@@ -1,0 +1,4 @@
+PySide6-Essentials==6.12.1
+mss>=9,<11
+opencv-python-headless==4.14.0.94
+numpy>=1.26,<3

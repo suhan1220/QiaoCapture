@@ -1,0 +1,40 @@
+巧截圖 V1 ｜ Windows 10／11 x64 快速建置
+
+目前版本 2026.12.24.2 僅供內部驗收。請從 Git 儲存庫根目錄開啟 PowerShell。
+若已取得候選 ZIP，只需核對 SHA-256，解壓至新資料夾並保留完整內容，
+再執行 QiaoCapture\QiaoCapture.exe。以下步驟供開發與建置使用。
+
+1. 準備環境
+   安裝 Git、CPython 3.14.11 x64 和 Python 啟動器。安裝套件與稽核需要網路。
+
+   git --version
+   py -3.14 --version
+   git status --short
+
+2. 測試原始碼（可選）
+   .\run.bat
+
+   此腳本使用 .venv314-release。測試框選、捲動、Esc、末段接縫和 PNG 重開。
+   原始碼的變更不會更新已建置的 EXE。
+
+3. 建置免安裝版
+   確認需打包的檔案已提交，git status --short 沒有輸出，再執行
+
+   .\build_exe.bat
+
+   腳本使用獨立的 .venv314-rc2，檢查套件、測試與稽核結果後才打包。
+   若失敗，請查閱第一個錯誤。不要將根目錄 dist 的舊檔當作本次成品。
+
+4. 核對成品
+   複製最後一行 Internal candidate only 後方的完整 dist 路徑。
+   執行下列指令，在提示時貼上路徑，不加引號。
+
+   $outputDir = Read-Host '本次 dist 完整路徑'
+   Get-FileHash -LiteralPath (Join-Path $outputDir 'QiaoCapture-Windows-x64.zip') -Algorithm SHA256
+   Get-Content -LiteralPath (Join-Path $outputDir 'SHA256SUMS.txt')
+
+   比對兩個雜湊，查看同目錄 manifest.json 與上一層的 audit.json。
+   解壓至新目錄，驗證實際 EXE 的啟動、截圖、儲存和正常退出。
+
+詳細說明見 README.md。現有候選版的驗收紀錄見 SBOM/rc2/README.md。
+每次重建後依 SBOM/README.md 和 RELEASE_CHECKLIST.md 另行盤點與驗收。

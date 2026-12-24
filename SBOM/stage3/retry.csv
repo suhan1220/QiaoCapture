@@ -1,0 +1,13 @@
+CVE-2026-141412,https://cveawg.mitre.org/api/cve/CVE-2026-141412,404 Client Error: Not Found for url: https://cveawg.mitre.org/api/cve/CVE-2026-141412
+CVE-2026-141413,https://cveawg.mitre.org/api/cve/CVE-2026-141413,404 Client Error: Not Found for url: https://cveawg.mitre.org/api/cve/CVE-2026-141413
+CVE-2026-141414,https://cveawg.mitre.org/api/cve/CVE-2026-141414,404 Client Error: Not Found for url: https://cveawg.mitre.org/api/cve/CVE-2026-141414
+CVE-2026-141415,https://cveawg.mitre.org/api/cve/CVE-2026-141415,404 Client Error: Not Found for url: https://cveawg.mitre.org/api/cve/CVE-2026-141415
+CVE-2026-154763,https://cveawg.mitre.org/api/cve/CVE-2026-154763,"FFmpeg before 5.1.11, 6.1.7, 7.1.6, 8.0.4, 8.1.4, 9.0.3 NULL Dereference via Dirac Decoder","[{'vendor': 'FFmpeg', 'product': 'FFmpeg', 'defaultStatus': 'unaffected', 'versions': [{'version': '0', 'lessThan': '5.1.11', 'status': 'affected', 'versionType': 'custom'}, {'version': '6.0', 'lessThan': '6.1.7', 'status': 'affected', 'versionType': 'custom'}, {'version': '7.0', 'lessThan': '7.1.6', 'status': 'affected', 'versionType': 'custom'}, {'version': '8.0', 'lessThan': '8.0.4', 'status': 'affected', 'versionType': 'custom'}, {'version': '8.1', 'lessThan': '8.1.4', 'status': 'affected', 'versionType': 'custom'}, {'version': '9.0', 'lessThan': '9.0.3', 'status': 'affected', 'versionType': 'custom'}], 'packageURL': 'pkg:github/ffmpeg/ffmpeg', 'repo': 'https://github.com/FFmpeg/FFmpeg'}]"
+GHSA-3964-798m-7ccq,https://github.com/advisories/GHSA-3964-798m-7ccq,404 Client Error: Not Found for url: https://github.com/advisories/GHSA-3964-798m-7ccq
+GHSA-8qhf-47q9-4g2j,https://github.com/advisories/GHSA-8qhf-47q9-4g2j,404 Client Error: Not Found for url: https://github.com/advisories/GHSA-8qhf-47q9-4g2j
+GHSA-9fxf-4qw3-ghmr,https://github.com/advisories/GHSA-9fxf-4qw3-ghmr,404 Client Error: Not Found for url: https://github.com/advisories/GHSA-9fxf-4qw3-ghmr
+GHSA-c576-wqhc-7pm8,https://github.com/advisories/GHSA-c576-wqhc-7pm8,404 Client Error: Not Found for url: https://github.com/advisories/GHSA-c576-wqhc-7pm8
+GHSA-fc9f-wpf7-548x,https://github.com/advisories/GHSA-fc9f-wpf7-548x,404 Client Error: Not Found for url: https://github.com/advisories/GHSA-fc9f-wpf7-548x
+GHSA-qvg3-h654-xq3j,https://github.com/advisories/GHSA-qvg3-h654-xq3j,404 Client Error: Not Found for url: https://github.com/advisories/GHSA-qvg3-h654-xq3j
+GHSA-rhw4-jf8v-p749,https://github.com/advisories/GHSA-rhw4-jf8v-p749,404 Client Error: Not Found for url: https://github.com/advisories/GHSA-rhw4-jf8v-p749
+GHSA-wr33-425q-xc9r,https://github.com/advisories/GHSA-wr33-425q-xc9r,404 Client Error: Not Found for url: https://github.com/advisories/GHSA-wr33-425q-xc9r
