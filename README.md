@@ -6,7 +6,7 @@
 
 ## 目前版本
 
-**v2026.12.24.2 為內部候選版，尚未公開發布。** 這版改用 Qt 儲存無損 PNG，已移除 Pillow。目前原始碼已設定更新來源為 [suhan1220/QiaoCapture](https://github.com/suhan1220/QiaoCapture/releases)，自動檢查預設關閉。15 項原始碼測試通過，仍待完成乾淨 Windows 主機的 EXE 操作測試、原生元件風險與第三方授權審查。
+**v2026.12.24.3 為內部候選版，尚未公開發布。** 這版改用 Qt 儲存無損 PNG，已移除 Pillow。目前原始碼已設定更新來源為 [suhan1220/QiaoCapture](https://github.com/suhan1220/QiaoCapture/releases)，自動檢查預設關閉。15 項原始碼測試通過，仍待完成乾淨 Windows 主機的 EXE 操作測試、原生元件風險與第三方授權審查。
 
 [使用方式](#使用方式) · [快速建置](BUILD_FIRST.txt) · [版本紀錄](CHANGELOG.md) · [先前離線候選版驗收](SBOM/rc2/README.md) · [資安更新報告](SECURITY_UPDATE_REPORT.md)
 
