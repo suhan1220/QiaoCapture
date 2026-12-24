@@ -1,6 +1,6 @@
 巧截圖 V1 ｜ Windows 10／11 x64 快速建置
 
-目前版本 2026.12.24.3 僅供內部驗收。請從 Git 儲存庫根目錄開啟 PowerShell。
+目前版本 2026.12.24.3 有多次建置，請依 SBOM/README.md 區分公開 ZIP 和內部驗收包。請從 Git 儲存庫根目錄開啟 PowerShell。
 若已取得候選 ZIP，只需核對 SHA-256，解壓至新資料夾並保留完整內容，
 再執行 QiaoCapture\QiaoCapture.exe。以下步驟供開發與建置使用。
 

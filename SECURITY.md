@@ -1,6 +1,6 @@
 # 巧截圖資安政策
 
-[v2026.12.24.3 內部候選版](SBOM/rc3/README.md) 仍有安全與授權待辦。建置使用 CPython 3.14.11 x64，請勿把根目錄 dist 的舊版當成本次驗收包。
+[v2026.12.24.3 的公開 ZIP](SBOM/README.md) 含未簽章的 EXE，仍有安全與授權待辦。請比對完整雜湊，並參閱 [Code signing policy](CODE_SIGNING.md) 和[隱私權政策](PRIVACY.md)。
 
 ## 私下通報
 

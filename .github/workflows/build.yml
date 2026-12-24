@@ -1,0 +1,56 @@
+name: Windows candidate build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.11'
+          architecture: x64
+      - name: Create isolated build environment
+        run: python -m venv .venv314-rc2
+      - name: Test, audit and build unsigned Windows candidate
+        shell: cmd
+        run: call build_exe.bat
+      - name: Verify build provenance and collect reports
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $files = @(Get-ChildItem -Path 'build/*/dist/manifest.json' -File)
+          if ($files.Count -ne 1) { throw 'Expected exactly one candidate manifest' }
+          $dist = $files[0].Directory.FullName
+          $manifest = Get-Content -LiteralPath $files[0].FullName -Raw | ConvertFrom-Json -AsHashtable
+          if ($manifest.commit -ne $env:GITHUB_SHA) { throw 'Commit mismatch' }
+          $zip = Join-Path $dist 'QiaoCapture-Windows-x64.zip'
+          $exe = Join-Path $dist 'QiaoCapture/QiaoCapture.exe'
+          $audit = Join-Path (Split-Path $dist) 'audit.json'
+          $sums = Join-Path $dist 'SHA256SUMS.txt'
+          if ((Get-FileHash $zip).Hash -ne $manifest.zip -or
+              (Get-FileHash $exe).Hash -ne $manifest.exe -or
+              (Get-FileHash $audit).Hash -ne $manifest.audit -or
+              (Get-Item $exe).VersionInfo.FileVersion -ne $manifest.version -or
+              (Get-Content $sums -Raw).Trim() -ne "$($manifest.zip)  QiaoCapture-Windows-x64.zip") {
+            throw 'Candidate metadata mismatch'
+          }
+          New-Item -ItemType Directory -Path reports | Out-Null
+          Copy-Item -LiteralPath @($files[0].FullName, $audit, $sums) -Destination reports
+      - name: Upload review reports only
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-reports-${{ github.sha }}-${{ github.run_attempt }}
+          path: reports/
+          if-no-files-found: error
+          retention-days: 14

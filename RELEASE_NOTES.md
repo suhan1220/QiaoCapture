@@ -11,6 +11,10 @@
 
 本版 EXE 未加上數位簽章。適用於 Windows 10／11 x64。
 
+本頁校驗值對應建置提交 `58ff082`。標籤 `309a9dd` 的等待時間箭頭修正尚未包含在此 ZIP。
+
+[Code signing policy](https://github.com/suhan1220/QiaoCapture/blob/main/CODE_SIGNING.md) · [Privacy policy](https://github.com/suhan1220/QiaoCapture/blob/main/PRIVACY.md)
+
 ```text
 132e45c8cee69d59b5d1924299cdf3f4b95582238ed000cf2ce6d97656d2c734  QiaoCapture-Windows-x64.zip
 ```

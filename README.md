@@ -1,5 +1,7 @@
 # 巧截圖（QiaoCapture）
 
+[English](README_EN.md) · [隱私權政策](PRIVACY.md) · [Code signing policy](CODE_SIGNING.md)
+
 **不只瀏覽器，其他 Windows 軟體也能嘗試捲動長截圖。**
 
 巧截圖是一款免費、免登入、以本機執行為主的 Windows 手動長截圖工具。它源於日常製作**系統測試文件、操作手冊及工作報告**的需求：有時要截取的內容在桌面軟體、對話框或獨立捲動區塊裡，不能使用瀏覽器內建的「整頁截圖」，只能一張張截圖再手工拼接。巧截圖希望減少這些重複工作。
@@ -8,9 +10,9 @@
 
 支援單張截圖、手動捲動長截圖及無損 PNG 儲存。所有截圖均在本機處理，無須登入。可手動查詢 GitHub 版本更新，自動檢查預設關閉。
 
-目前正進行正式發布前的相容性與安全驗證。
+目前 [GitHub Release](https://github.com/suhan1220/QiaoCapture/releases/tag/v2026.12.24.3) 的 Windows ZIP 來自 `58ff082`，EXE 未簽章。標籤指向的 `309a9dd` 已修正等待時間的上下箭頭，原 ZIP 尚未包含該修正。實機、安全及授權審查仍有待辦事項。
 
-[使用方式](#使用方式) · [快速建置](BUILD_FIRST.txt) · [版本紀錄](CHANGELOG.md) · [測試與驗收結果](SBOM/rc3/README.md) · [發布說明草稿](RELEASE_NOTES.md) · [資安更新報告](SECURITY_UPDATE_REPORT.md)
+[使用方式](#使用方式) · [快速建置](BUILD_FIRST.txt) · [版本紀錄](CHANGELOG.md) · [測試與驗收結果](SBOM/rc3/README.md) · [發布說明](RELEASE_NOTES.md) · [資安更新報告](SECURITY_UPDATE_REPORT.md)
 
 ## AI 協作開發與圖示設計
 
@@ -90,7 +92,7 @@ py -3.14 --version
 
 提交前用 `git status --short` 確認程式、測試、圖示、建置設定、[版本紀錄](CHANGELOG.md) 和經審查的 [SBOM](SBOM/README.md) 齊全。手動補充的授權聲明放在 `THIRD_PARTY_LICENSES/` 根目錄。不要提交虛擬環境、成品、憑證或私人截圖，尤其留意 `assets/` 內的圖片。
 
-[GitHub Actions 工作流程](.github/workflows/security.yml) 執行相依檢查、鎖定比對、測試與嚴格稽核。正式發布仍需另行建置並完成驗收。
+[相依檢查](.github/workflows/security.yml) 定期執行測試及稽核。[Windows 建置](.github/workflows/build.yml) 在推送至 main 或手動觸發時執行完整建置。工作流程只上傳該次的建置清單、稽核報告與校驗值，保留 14 天。這些校驗值僅適用於該次建置。簽章與對外發布仍需另行審核。
 
 ### 版本更新通知
 
