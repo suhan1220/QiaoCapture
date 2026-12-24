@@ -374,7 +374,11 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(base)
         QShortcut(QKeySequence('Ctrl+Shift+F'), self, activated=self.end)
         QApplication.instance().focusWindowChanged.connect(self.updates.show_reminder)
-        QTimer.singleShot(0, self.updates.check)
+        self.startup_check = QTimer(self)
+        self.startup_check.setSingleShot(True)
+        self.startup_check.timeout.connect(self.updates.check)
+        if self.updates.auto.isChecked():
+            self.startup_check.start(0)
 
     def set_capturing(self, active):
         self.update_button.setEnabled(not active)
@@ -437,6 +441,7 @@ class MainWindow(QMainWindow):
         return super().nativeEvent(event_type, message)
 
     def closeEvent(self, event):
+        self.startup_check.stop()
         self.updates.abort()
         self.capture_delay.stop()
         self.timer.stop()

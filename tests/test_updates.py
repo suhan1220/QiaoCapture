@@ -44,6 +44,20 @@ class UpdateTests(unittest.TestCase):
         self.app.processEvents()
         return win
 
+    def test_close_cancels_startup_check(self):
+        self.settings.setValue('demo/QiaoCapture/auto', True)
+        with patch.object(updates, 'GITHUB_OWNER', 'demo'):
+            win = MainWindow()
+        self.addCleanup(win.close)
+        win.close()
+        self.app.processEvents()
+        self.manager.assert_not_called()
+
+    def test_startup_check_when_enabled(self):
+        self.settings.setValue('demo/QiaoCapture/auto', True)
+        self.window()
+        self.network.get.assert_called_once()
+
     def test_offline_by_default(self):
         win = self.window('')
         win.updates.check(manual=True)

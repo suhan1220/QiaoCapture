@@ -10,7 +10,7 @@
 
 巧截圖 V1 預覽版以 Windows 10／11 x64 為目標。v2026.12.24.2 已移除 Pillow。原生元件、Python HTTP 處理與 pip 內建的 urllib3 仍需追蹤。請使用 ZIP 的完整 SHA-256 在 [SBOM 索引](SBOM/README.md) 查找該次建置，再查閱 [資安更新報告](SECURITY_UPDATE_REPORT.md)。舊版實測紀錄僅適用於當時的成品。
 
-本版未設定官方 GitHub 帳號，程式內的更新查詢停用。請向提供版本的維護者確認更新來源。取得新版後，先比對完整 ZIP 的 SHA-256，再解壓到新目錄。
+目前原始碼的更新來源為 [suhan1220/QiaoCapture](https://github.com/suhan1220/QiaoCapture/releases)。自動查詢預設關閉。舊版若未設定來源，請手動前往發布頁。取得新版後，先比對完整 ZIP 的 SHA-256，再解壓到新目錄。
 
 ## 相依檢查
 
