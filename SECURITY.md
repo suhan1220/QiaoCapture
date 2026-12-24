@@ -1,6 +1,6 @@
 # 巧截圖資安政策
 
-2026/12/24 的 [內部候選版](SBOM/rc2/README.md) 仍有安全與授權待辦。建置使用 CPython 3.14.11 x64，請勿把根目錄 dist 的舊版當成本次驗收包。
+[v2026.12.24.3 內部候選版](SBOM/rc3/README.md) 仍有安全與授權待辦。建置使用 CPython 3.14.11 x64，請勿把根目錄 dist 的舊版當成本次驗收包。
 
 ## 私下通報
 
@@ -8,7 +8,7 @@
 
 ## 維護範圍
 
-巧截圖 V1 預覽版以 Windows 10／11 x64 為目標。v2026.12.24.2 已移除 Pillow。原生元件、Python HTTP 處理與 pip 內建的 urllib3 仍需追蹤。請使用 ZIP 的完整 SHA-256 在 [SBOM 索引](SBOM/README.md) 查找該次建置，再查閱 [資安更新報告](SECURITY_UPDATE_REPORT.md)。舊版實測紀錄僅適用於當時的成品。
+巧截圖 V1 預覽版以 Windows 10／11 x64 為目標。自 v2026.12.24.2 起已移除 Pillow。原生元件、Python HTTP 處理與 pip 內建的 urllib3 仍需追蹤。請使用 ZIP 的完整 SHA-256 在 [SBOM 索引](SBOM/README.md) 查找該次建置，再查閱 [資安更新報告](SECURITY_UPDATE_REPORT.md)。舊版實測紀錄僅適用於當時的成品。
 
 目前原始碼的更新來源為 [suhan1220/QiaoCapture](https://github.com/suhan1220/QiaoCapture/releases)。自動查詢預設關閉。舊版若未設定來源，請手動前往發布頁。取得新版後，先比對完整 ZIP 的 SHA-256，再解壓到新目錄。
 

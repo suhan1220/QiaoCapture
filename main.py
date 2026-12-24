@@ -12,7 +12,8 @@ import numpy as np
 from PySide6.QtCore import Qt, QRect, QTimer, Signal, QObject
 from PySide6.QtGui import QImage, QPixmap, QPainter, QColor, QPen, QKeySequence, QShortcut, QIcon
 from PySide6.QtWidgets import (QApplication, QWidget, QMainWindow, QVBoxLayout, QHBoxLayout,
-    QPushButton, QLabel, QFileDialog, QMessageBox, QScrollArea, QCheckBox, QSpinBox)
+    QPushButton, QLabel, QFileDialog, QMessageBox, QScrollArea, QCheckBox, QSpinBox,
+    QStyle, QStyleOptionSpinBox)
 
 from updates import UpdateDialog
 from version import APP_NAME, APP_VERSION
@@ -48,6 +49,14 @@ QPushButton#primary:disabled, QPushButton#area:disabled {
 QPushButton:focus, QPushButton#area:focus, QPushButton#primary:focus,
 QPushButton#finish:focus { border: 2px solid #193557; }
 QSpinBox { background: white; border: 1px solid #CBD5E1; border-radius: 6px; padding: 6px; }
+QSpinBox::up-button, QSpinBox::down-button {
+    subcontrol-origin: border; width: 24px; background: #EFF6FF; border-left: 1px solid #CBD5E1;
+}
+QSpinBox::up-button { subcontrol-position: top right; border-top-right-radius: 6px; }
+QSpinBox::down-button { subcontrol-position: bottom right; border-bottom-right-radius: 6px; }
+QSpinBox::up-button:hover, QSpinBox::down-button:hover { background: #DBEAFE; }
+QSpinBox::up-button:pressed, QSpinBox::down-button:pressed { background: #BFDBFE; }
+QSpinBox::up-arrow, QSpinBox::down-arrow { image: none; }
 QCheckBox { spacing: 9px; }
 QLabel#notice { padding: 10px; border-radius: 8px; }
 QLabel#notice[state="idle"] { background: #E8EFFB; color: #284E91; }
@@ -282,6 +291,26 @@ class Preview(QMainWindow):
             QMessageBox.critical(self, '儲存失敗', str(exc))
 
 
+class DelaySpinBox(QSpinBox):
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        # Draw in Qt's actual button hit areas, independent of theme icons.
+        option = QStyleOptionSpinBox()
+        self.initStyleOption(option)
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        for control, step, direction in (
+            (QStyle.SC_SpinBoxUp, self.StepEnabledFlag.StepUpEnabled, -1),
+            (QStyle.SC_SpinBoxDown, self.StepEnabledFlag.StepDownEnabled, 1),
+        ):
+            rect = self.style().subControlRect(QStyle.CC_SpinBox, option, control, self)
+            enabled = self.isEnabled() and option.stepEnabled & step
+            painter.setPen(QPen(QColor('#1D4ED8' if enabled else '#94A3B8'), 2))
+            x, y = rect.center().toTuple()
+            painter.drawLine(x - 4, y - 2 * direction, x, y + 2 * direction)
+            painter.drawLine(x, y + 2 * direction, x + 4, y - 2 * direction)
+
+
 class MainWindow(QMainWindow):
     ESC_ID = 0x5143
     WM_HOTKEY = 0x0312
@@ -341,7 +370,7 @@ class MainWindow(QMainWindow):
         row = QHBoxLayout()
         row.addWidget(QLabel('畫面穩定等待時間'))
         row.addStretch()
-        self.delay = QSpinBox()
+        self.delay = DelaySpinBox()
         self.delay.setAccessibleName('畫面穩定等待時間')
         self.delay.setRange(300, 2000)
         self.delay.setValue(650)

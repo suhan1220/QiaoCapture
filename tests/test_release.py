@@ -10,9 +10,9 @@ import numpy as np
 import cv2
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QStyle, QStyleOptionSpinBox
 
-from main import Preview, SelectionOverlay
+from main import MainWindow, Preview, SelectionOverlay
 from scripts.package_zip import check_inventory
 
 
@@ -20,6 +20,24 @@ class ReleaseTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
+
+    def test_delay_arrows_and_clicks(self):
+        window = MainWindow()
+        self.addCleanup(window.close)
+        spin = window.delay
+        spin.ensurePolished()
+        spin.resize(spin.sizeHint())
+        option = QStyleOptionSpinBox()
+        spin.initStyleOption(option)
+        self.assertEqual(spin.value(), 650)
+        for control, expected in ((QStyle.SC_SpinBoxUp, 750), (QStyle.SC_SpinBoxDown, 650)):
+            rect = spin.style().subControlRect(QStyle.CC_SpinBox, option, control, spin)
+            # Check the interior for an arrow, excluding the button border.
+            image = spin.grab(rect.adjusted(3, 2, -3, -2)).toImage()
+            self.assertTrue(any(image.pixelColor(x, y).lightness() < 170
+                                for y in range(image.height()) for x in range(image.width())))
+            QTest.mouseClick(spin, Qt.MouseButton.LeftButton, pos=rect.center())
+            self.assertEqual(spin.value(), expected)
 
     def test_selection_and_cancel(self):
         for cancel in (False, True):

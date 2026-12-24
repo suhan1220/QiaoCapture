@@ -1,6 +1,6 @@
 # 巧截圖軟體物料清單（SBOM）
 
-> **歷史建置說明**　本儲存庫從專案快照開始。以下候選版的 Git 提交編號屬於整理前的開發歷史，無法在此儲存庫直接查出。原始驗收紀錄與雜湊保留供核對舊成品。後續建置請記錄本儲存庫的實際提交編號。
+> **歷史建置說明**　本儲存庫從專案快照開始。v2026.12.24.2 及更早候選版的 Git 提交編號屬於整理前的開發歷史，無法在此儲存庫直接查出。原始驗收紀錄與雜湊保留供核對舊成品。v2026.12.24.3 的建置提交可在本儲存庫查核。
 
 ## 選擇對應的建置紀錄
 
@@ -12,6 +12,7 @@ Get-FileHash -LiteralPath .\QiaoCapture-Windows-x64.zip -Algorithm SHA256
 
 | 版本與驗收紀錄 | ZIP SHA-256 前 12 碼 | 建置差異 |
 | --- | --- | --- |
+| [2026.12.24.3](rc3/README.md) | `132e45c8cee6` | 設定 GitHub 更新來源，見 [完整清單](rc3/manifest.json) 和 [校驗值](rc3/SHA256SUMS.txt) |
 | [2026.12.24.2](rc2/README.md) | `57d9ec37f203` | Qt 儲存 PNG，移除 Pillow，見 [完整清單](rc2/manifest.json) |
 | [2026.12.24.1](stage3/README.md) | `561793482e06` | CPython 3.14.11，見 [完整清單](stage3/manifest.json) |
 | [2026.12.18 精簡版](v2026.12.18-92b4ba327425/README.md) | `92b4ba327425` | Qt Essentials，排除 OpenCV FFmpeg 外掛 |

@@ -1,6 +1,12 @@
 # 巧截圖資安更新報告
 
-## 2026/12/24 設定 GitHub 更新來源
+## 2026/12/24 v2026.12.24.3 建置與稽核
+
+建置提交 `58ff08288d98b6fca56199ee02b75550e939e905`，ZIP SHA-256 為 `132e45c8cee69d59b5d1924299cdf3f4b95582238ed000cf2ce6d97656d2c734`。詳見[本次驗收](SBOM/rc3/README.md)及[逐檔清單](SBOM/rc3/manifest.json)。
+
+39 個套件符合鎖定檔，`pip check` 和 15 項測試通過。建置時的 [pip-audit --strict 結果](SBOM/rc3/audit.json) 未列出已知漏洞。此結果僅涵蓋當次查詢的 Python 套件。CPython HTTP、pip 內建 urllib3、OpenCV 內嵌庫及原生元件仍待複核。EXE 未簽章，暫緩公開。
+
+### 設定 GitHub 更新來源
 
 目前原始碼已指定 `suhan1220/QiaoCapture`。舊紀錄中的空白帳號與成品雜湊只適用於先前建置。自動檢查預設關閉，主視窗關閉時取消尚未執行的啟動檢查。已用模擬回應測試，仍須在新 EXE 驗證預設離線、手動查詢及選用自動查詢的實際流量。
 

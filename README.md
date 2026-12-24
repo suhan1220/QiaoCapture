@@ -4,11 +4,13 @@
 
 巧截圖是一款免費、免登入、以本機執行為主的 Windows 手動長截圖工具。它源於日常製作**系統測試文件、操作手冊及工作報告**的需求：有時要截取的內容在桌面軟體、對話框或獨立捲動區塊裡，不能使用瀏覽器內建的「整頁截圖」，只能一張張截圖再手工拼接。巧截圖希望減少這些重複工作。
 
-## 目前版本
+## 目前版本：v2026.12.24.3
 
-**v2026.12.24.3 為內部候選版，尚未公開發布。** 這版改用 Qt 儲存無損 PNG，已移除 Pillow。目前原始碼已設定更新來源為 [suhan1220/QiaoCapture](https://github.com/suhan1220/QiaoCapture/releases)，自動檢查預設關閉。15 項原始碼測試通過，仍待完成乾淨 Windows 主機的 EXE 操作測試、原生元件風險與第三方授權審查。
+支援單張截圖、手動捲動長截圖及無損 PNG 儲存。所有截圖均在本機處理，無須登入。可手動查詢 GitHub 版本更新，自動檢查預設關閉。
 
-[使用方式](#使用方式) · [快速建置](BUILD_FIRST.txt) · [版本紀錄](CHANGELOG.md) · [先前離線候選版驗收](SBOM/rc2/README.md) · [資安更新報告](SECURITY_UPDATE_REPORT.md)
+目前正進行正式發布前的相容性與安全驗證。
+
+[使用方式](#使用方式) · [快速建置](BUILD_FIRST.txt) · [版本紀錄](CHANGELOG.md) · [測試與驗收結果](SBOM/rc3/README.md) · [發布說明草稿](RELEASE_NOTES.md) · [資安更新報告](SECURITY_UPDATE_REPORT.md)
 
 ## AI 協作開發與圖示設計
 
@@ -27,8 +29,6 @@
 - **PNG 輸出、本機處理**：截圖在本機處理，無須註冊帳號或上傳至雲端。
 - **免安裝 ZIP**：Windows ZIP 版解壓縮後即可啟動，不需另外安裝 Python。
 
-> **功能限制**：目前為 V1 實驗性手動拼接工具，不保證所有應用程式、固定工具列、虛擬化清單、受保護視窗或特殊捲動容器都能正確擷取。智慧排除採影像重疊啟發式處理，並非真正理解頁面結構。製作正式文件前請檢查輸出結果。
-
 ## 使用方式
 
 1. 將目標畫面捲動至最上方。
@@ -37,6 +37,8 @@
 4. 捲到最後一段，等畫面停穩後按 **Esc** 完成擷取。程式會嘗試補抓末段並預覽結果，保留已擷取的內容。若快捷鍵無法使用，請從工作列返回巧截圖，點選 **完成並預覽**。檢查接縫和末段後儲存 PNG。
 
 若畫面還在移動就被擷取，可調高「畫面穩定等待時間」（預設 650 ms，可設 300 至 2,000 ms）。若接縫重複或缺行，請縮小每次捲動的距離，並重新框選以避開固定標題列。
+
+> **小提醒**：捲動時請保持畫面穩定，儲存前確認拼接結果。
 
 ## 開發與修正後測試（run.bat）
 
@@ -98,9 +100,9 @@ py -3.14 --version
 
 ### 維護者如何發布新版
 
-1. 建立官方公開儲存庫後，在 [version.py](version.py) 填入 `GITHUB_OWNER`（僅帳號或組織名）及 `GITHUB_REPO`。**留空建置的舊版無法自行找到日後建立的儲存庫**，需手動取得首次設定好來源的版本。
-2. 在同一檔案更新 `APP_VERSION`，例如 `2026.12.18`，同日修訂可用 `2026.12.18.1`。主視窗、版本比較及 Windows EXE 檔案內容共用此版本號。提交版本變更，確認工作樹乾淨後執行 `.\build_exe.bat` 並完成發布驗收。
-3. 在 GitHub Releases 建立 **正式版**，標籤使用小寫 `v` 加完整版本號，例如 `v2026.12.18.1`。填寫更新說明、附上 ZIP 與 `SHA256SUMS.txt`，確認此版為 Latest。程式只查詢 [GitHub 最新正式版](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)，不通知草稿或預發布版。
+1. 在 [version.py](version.py) 核對 `GITHUB_OWNER`（僅帳號或組織名）及 `GITHUB_REPO`。**留空建置的舊版無法自行找到日後建立的儲存庫**，需手動取得首次設定好來源的版本。
+2. 在同一檔案更新 `APP_VERSION`，同日修訂可加流水號，例如 `2026.12.24.3`。主視窗、版本比較及 Windows EXE 檔案內容共用此版本號。提交版本變更，確認工作樹乾淨後執行 `.\build_exe.bat` 並完成發布驗收。
+3. 驗收通過後，以 `manifest.json` 記載的建置提交為目標，在 GitHub Releases 建立 **正式版**，標籤使用小寫 `v` 加完整版本號，例如 `v2026.12.24.3`。填寫更新說明、附上 ZIP 與 `SHA256SUMS.txt`，確認此版為 Latest。程式只查詢 [GitHub 最新正式版](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)，不通知草稿或預發布版。
 4. 使用者亦可在 GitHub 專案選擇 **Watch → Custom → Releases** 訂閱發布通知。
 
 ## 授權與商業使用
@@ -111,7 +113,7 @@ py -3.14 --version
 
 ### 發布版本的元件選擇
 
-維護方向為保留 MIT 自有程式碼，優先採用可依 LGPLv3 散布的 Qt 元件。目前以 `PySide6-Essentials 6.12.1` 取代完整 PySide6，保留 QtCore、QtGui、QtWidgets、QtNetwork、QtSvg 及必要插件。本版成品可查閱 [原生元件清單](SBOM/rc2/native.csv) 與 [內嵌庫清單](SBOM/rc2/embedded.csv)。開發環境中的 OpenCV wheel 仍含 FFmpeg 影音外掛，建置時會精確排除。第三方元件的散布條件見 [授權核對表](THIRD_PARTY_LICENSES/REVIEW.md)。
+維護方向為保留 MIT 自有程式碼，優先採用可依 LGPLv3 散布的 Qt 元件。目前以 `PySide6-Essentials 6.12.1` 取代完整 PySide6，保留 QtCore、QtGui、QtWidgets、QtNetwork、QtSvg 及必要插件。本版成品可查閱 [原生元件清單](SBOM/rc3/native.csv) 與 [內嵌庫清單](SBOM/rc3/embedded.csv)。開發環境中的 OpenCV wheel 仍含 FFmpeg 影音外掛，建置時會精確排除。第三方元件的散布條件見 [授權核對表](THIRD_PARTY_LICENSES/REVIEW.md)。
 
 ## 隱私與安全設計
 
